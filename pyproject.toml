@@ -1,9 +1,9 @@
 [project]
 name = "claude-code-crash-course"
 version = "0.1.0"
-description = "Add your description here"
+description = "Claude Code crash course: a Stop hook that plays a sound when Claude finishes"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "pygame>=2.6.1",
 ]

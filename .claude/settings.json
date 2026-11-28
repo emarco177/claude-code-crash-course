@@ -2,11 +2,10 @@
   "hooks": {
     "Stop": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "uv run /Users/edenmarco/GithubProjects/claude-code-crash-course/play_sound.py"
+            "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR\"/play_sound.py"
           }
         ]
       }

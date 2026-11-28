@@ -12,18 +12,18 @@ This project uses a **local** `.claude/settings.json` file that only affects thi
 
 ## Hook Example: Sound Notifications
 
-This tutorial demonstrates a "Stop" hook that plays a sound whenever Claude Code finishes responding:
+This branch has a `Stop` hook that plays a sound whenever Claude Code finishes responding. It lives in the project
+settings file, `.claude/settings.json`:
 
 ```json
 {
   "hooks": {
     "Stop": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "uv run /Users/edenmarco/GithubProjects/claude-code-crash-course/play_sound.py"
+            "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR\"/play_sound.py"
           }
         ]
       }
@@ -31,53 +31,31 @@ This tutorial demonstrates a "Stop" hook that plays a sound whenever Claude Code
   }
 }
 ```
+
+`$CLAUDE_PROJECT_DIR` is set by Claude Code to the project's root, so the hook works on any machine and from any
+folder inside the project.
 
 ## Setup
 
-Install the required Python dependency:
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or 3.13.
 
 ```bash
 uv sync
+uv run play_sound.py   # you should hear "ulala"
 ```
 
-This installs pygame (defined in `pyproject.toml`) needed for audio playback.
-
-## Available Hook Types
-
-- **PreToolUse**: Runs before Claude uses a tool
-- **PostToolUse**: Runs after a tool completes successfully
-- **UserPromptSubmit**: Runs when you submit a prompt
-- **Stop/SubagentStop**: Runs when Claude finishes responding
-- **Notification**: Runs during system notifications
-- **PreCompact**: Runs before context compaction
-
-## Hook Structure
-
-```json
-{
-  "hooks": {
-    "HookType": [
-      {
-        "matcher": "tool_pattern",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "your_script.sh"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-- **matcher**: Optional regex pattern to match specific tools or conditions
-- **command**: The shell command to execute
+`uv sync` installs [pygame](https://pypi.org/project/pygame/) (defined in `pyproject.toml`), which plays the sound
+the same way on macOS, Windows and Linux.
 
 ## Try It Out
 
-1. Run any Claude Code command in this project
-2. Listen for the sound notification when Claude finishes
-3. Experiment with different hook types and commands
+1. Start `claude` in this folder.
+2. Ask it anything.
+3. When Claude finishes, you hear the sound.
 
-This demonstrates how hooks can enhance your development workflow with custom automation!
+Run `/hooks` inside Claude Code to see the hook and where it is configured.
+
+## Learn more
+
+Hooks can run at many points of a session (before or after a tool runs, when you submit a prompt, when Claude stops,
+and more). The full list of events and options: https://code.claude.com/docs/en/hooks
