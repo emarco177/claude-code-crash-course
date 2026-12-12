@@ -1,0 +1,6 @@
+[project]
+name = "dispatch-audit-demo"
+version = "0.1.0"
+description = "A local delivery API and its seeded telemetry audit"
+requires-python = ">=3.11"
+dependencies = ["fastmcp==4.2.8"]

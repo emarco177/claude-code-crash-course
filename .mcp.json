@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "telemetry": {
+      "command": "uv",
+      "args": ["run", "--locked", "telemetry_server.py"]
+    }
+  }
+}

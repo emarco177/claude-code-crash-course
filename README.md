@@ -72,3 +72,15 @@ Contributions are welcome! If you'd like to add a new topic or improve an existi
 This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
 
 Happy learning! 🎉
+
+## Code Mode exercise
+
+Install [uv](https://docs.astral.sh/uv/) and run `uv sync --locked` from this checkout.
+The project MCP configuration starts Dispatch Telemetry over local stdio. It
+returns 216 deterministic fixture rows across six regions and needs no API key.
+
+Use the prompt in [prompt.txt](prompt.txt) from a fresh interactive Claude Code
+session, with the telemetry MCP server enabled. Run it once with Code Mode off.
+Inspect the diff and run `/context` and `/cost`. Exit Claude, restore the tracked
+exercise files in a clean checkout, and run the same prompt with Code Mode on.
+Both sessions should use the same model and permission settings.
