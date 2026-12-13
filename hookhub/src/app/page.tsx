@@ -1,5 +1,6 @@
 import HookCard from '@/components/HookCard';
 import Footer from '@/components/Footer';
+import BackToTop from '@/components/BackToTop';
 import HeroTerminal from '@/components/heros/HeroTerminal';
 import { Hook } from '@/types/hook';
 import hooksData from '@/data/hooks.json';
@@ -93,6 +94,9 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Back to Top */}
+      <BackToTop />
     </div>
   );
 }
