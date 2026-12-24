@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-HookHub is a Next.js 15.4.6 application using the App Router architecture with TypeScript and Tailwind CSS.
+HookHub is a Next.js 16.5.3 application using the App Router architecture with TypeScript and Tailwind CSS.
 
 ## Essential Commands
 
@@ -22,7 +22,7 @@ npm run lint        # Run ESLint
 
 ## Architecture
 
-- **Framework**: Next.js 15.4.6 with App Router
+- **Framework**: Next.js 16.5.3 with App Router
 - **Structure**: All application code lives in `src/app/`
 - **Styling**: Tailwind CSS 4.x (no custom config file - uses defaults)
 - **TypeScript**: Configured with path aliases (`@/*` → `./src/*`)
